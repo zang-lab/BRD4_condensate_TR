@@ -2,8 +2,6 @@
 
 Analysis code for the manuscript "Transcriptional condensates at super-enhancers mediate pH-dependent transcriptional control in innate immunity".
 
-This repository is a cleaned, public-facing extraction of the major workflows used in the project. It focuses on reusable analysis steps rather than every intermediate or figure-specific one-off script that accumulated during manuscript preparation.
-
 ## Included workflow blocks
 
 - Nextflow pipeline for ATAC-seq QC, alignment, filtering, and peak calling
@@ -22,38 +20,6 @@ This repository is a cleaned, public-facing extraction of the major workflows us
 
 - `NGS_processing_nextflow/`: Nextflow processing pipelines for ATAC-seq, ChIP-seq, and RNA-seq
 - `data_analysis/`: flat collection of major downstream analysis scripts with descriptive names
-
-## General notes
-
-- All scripts use command-line arguments instead of hardcoded local directories.
-- Input files are expected to be prepared by the user; large raw data files are not part of this repository.
-- Several steps depend on third-party tools such as `bowtie2`, `samtools`, `bedtools`, `MACS2`, `SICER2`, `STAR`, `RSEM`, and `BART`.
-- Some figure panels in the manuscript were generated from additional polishing scripts not included here; this repo keeps the major analytical steps that support those panels.
-
-## Minimal setup
-
-Python packages commonly used by the scripts:
-
-```bash
-pip install numpy pandas scipy matplotlib seaborn scikit-learn lifelines pyyaml
-```
-
-R packages commonly used by the scripts:
-
-```r
-install.packages(c("ggplot2", "pheatmap", "optparse"))
-if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
-BiocManager::install(c("DESeq2", "apeglm"))
-```
-
-## Typical usage outline
-
-1. Prepare your own sample sheet with at least `sample_id`, `read1`, and `read2`. For ChIP-seq, also include `control_bam`.
-2. Run one of the Nextflow pipelines in `NGS_processing_nextflow/`.
-3. Run DEG or differential-region analysis from `data_analysis/`.
-4. Link regions to genes with `data_analysis/regulatory_potential_from_bedgraph.py`.
-5. Run BART on region or gene sets with `data_analysis/bart_run_regions.sh` or `data_analysis/bart_run_gene_set.sh`.
-6. For TCGA analyses, annotate peaks and then run peak-wise survival testing from `data_analysis/`.
 
 ## Workflow Map
 
